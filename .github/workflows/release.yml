@@ -1,10 +1,13 @@
 name: release
-on: { push: { tags: ['v*'] } }
+on: { push: { branches: [main], paths: [VERSION, '.github/workflows/release.yml'] } }
 permissions: { contents: write }
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: cd dist && sha256sum * > SHA256SUMS && gh release create "$GITHUB_REF_NAME" * --title "BoProfit Pocket ${GITHUB_REF_NAME#v}" --notes "Offline profit calculator for small shops, 13 languages. Android, Linux, KaiOS, terminal and one-file HTML. The Android and KaiOS files have not been tried on real phones yet, reports are welcome."
+      - run: |
+          V="v$(cat VERSION)"; cd dist; sha256sum * > SHA256SUMS
+          gh release view "$V" >/dev/null 2>&1 && exit 0
+          gh release create "$V" * --target "$GITHUB_SHA" --title "BoProfit Pocket ${V#v}" --notes "Offline profit calculator for small shops, 13 languages. Android, Linux, KaiOS, terminal and one-file HTML. The Android and KaiOS files have not been tried on real phones yet, reports are welcome."
         env: { GH_TOKEN: '${{ github.token }}' }
