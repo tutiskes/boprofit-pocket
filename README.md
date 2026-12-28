@@ -2,7 +2,7 @@
 
 A profit calculator for small shops and market traders. Type what you paid and what you sell for, and see what you keep.
 
-It works offline, on old and cheap phones, in 13 languages: English, Kiswahili, Français, Português, Español, العربية, हिन्दी, বাংলা, اردو, Bahasa Indonesia, Filipino, Tiếng Việt, Türkçe.
+It works offline, on old and cheap phones, in 17 languages: English, Kiswahili, Français, Português, Español, العربية, हिन्दी, বাংলা, اردو, Bahasa Indonesia, Filipino, Tiếng Việt, Türkçe, 中文, 日本語, 한국어, ไทย. The Android, .deb and KaiOS packages have the first 13.
 
 Open it now: **https://boprofit.com/pocket**
 
@@ -25,6 +25,9 @@ Open it now: **https://boprofit.com/pocket**
 | Terminal: Linux, macOS, Termux | [boprofit-pocket.sh](dist/boprofit-pocket.sh) |
 | Any browser, USB stick | [boprofit-pocket.html](dist/boprofit-pocket.html), one file |
 | KaiOS 2.5 (sideload) | [boprofit-pocket-kaios.zip](dist/boprofit-pocket-kaios.zip) |
+| F-Droid, Droid-ify, Neo Store | our repository: `https://boprofit.com/fdroid/repo` |
+| Homebrew | `brew install tutiskes/tap/boprofit-pocket` |
+| Windows, Scoop | `scoop bucket add boprofit https://github.com/tutiskes/scoop-bucket`, then `scoop install boprofit/boprofit-pocket` |
 | iPhone, BlackBerry, others | the web page above |
 
 ```

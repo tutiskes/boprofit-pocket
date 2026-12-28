@@ -5,7 +5,8 @@
 #        boprofit-pocket --app      opens the full version in the browser
 APP=/usr/share/boprofit-pocket/index.html
 case "$1" in
-  --app) [ -f "$APP" ] || APP="https://boprofit.com/pocket"; exec xdg-open "$APP" ;;
+  --app) [ -f "$APP" ] || APP="https://boprofit.com/pocket"
+    for o in xdg-open open termux-open; do command -v $o >/dev/null 2>&1 && exec $o "$APP"; done; echo "Open this in a browser: $APP"; exit 0 ;;
   -h|--help) sed -n '2,6p' "$0" | cut -c3-; exit 0 ;;
 esac
 if [ $# -eq 0 ]; then

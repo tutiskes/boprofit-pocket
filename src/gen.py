@@ -3,7 +3,7 @@ from t import T
 M='support@boprofit.com'; B='https://boprofit.com'; e=html.escape
 RTL={'ar','ur'}
 CSS='''*{box-sizing:border-box}body{margin:0;background:#fff;color:#000;font:17px/1.4 Arial,"Noto Sans",sans-serif}main{max-width:480px;margin:0 auto;padding:12px}h1{font-size:23px;line-height:1.2;margin:6px 0}p{margin:8px 0}label{display:block;margin:12px 0 0;font-weight:bold}input,select,button{font:inherit;width:100%;padding:11px;border:2px solid #000;background:#fff;color:#000;border-radius:0}input:focus,button:focus,a:focus,select:focus{outline:4px solid #f5b400}button,.b{display:block;margin:12px 0 0;font-weight:bold;text-align:center;cursor:pointer;text-decoration:none;color:#000}.go{background:#006b3f;color:#fff;border-color:#006b3f}.b{border:2px solid #000;padding:11px}#r{margin:18px 0;border:2px dashed #000;border-width:2px 0;padding:10px 0}#r p,li{overflow:hidden}#r b,li b{float:right}[dir=rtl] #r b,[dir=rtl] li b{float:left}.big{font-size:24px}b,strong{direction:ltr;unicode-bidi:embed;unicode-bidi:isolate;white-space:nowrap}input,select{font-weight:normal!important}.bad{color:#a30000;font-weight:bold}ul{list-style:none;padding:0;margin:8px 0}li{padding:7px 0;border-bottom:1px solid #999}h2{font-size:19px;margin:22px 0 4px}small,.s{font-size:15px}a{color:#00509d}.h{display:none}'''
-JS='''(function(){var d=document,$=function(i){return d.getElementById(i)},last=null;
+JS='''(function(){var AS={zh:1,ja:1,ko:1,th:1},d=document,$=function(i){return d.getElementById(i)},last=null;
 function num(s){s=String(s||"");var o="",i,c;for(i=0;i<s.length;i++){c=s.charCodeAt(i);
 if(c>=0x660&&c<=0x669)c-=0x630;else if(c>=0x6F0&&c<=0x6F9)c-=0x6C0;else if(c>=0x966&&c<=0x96F)c-=0x936;else if(c>=0x9E6&&c<=0x9EF)c-=0x9B6;else if(c==0x66B)c=46;
 o+=String.fromCharCode(c)}o=o.replace(/[^0-9.,]/g,"");var a=o.lastIndexOf(","),b=o.lastIndexOf("."),p=Math.max(a,b);
@@ -17,7 +17,9 @@ $("o1").innerHTML=f(o);$("o2").innerHTML=(Math.round(o/s*1000)/10)+"%";$("o3").i
 var t="";if(o<=0)t='<span class="bad">'+T("loss")+"</span>";else if(y)t=T("need").replace("{n}","<strong>"+f(Math.ceil(y/o-1e-9))+"</strong>");
 $("o4").innerHTML=t;$("o5").innerHTML=o>0?T("disc").replace("{n}","<strong>"+f(s*.9-c)+"</strong>"):"";
 var n=$("item").value;last={n:n.slice(0,40),p:o*q-y};
-$("wa").href="https://wa.me/?text="+encodeURIComponent((n?n+"\\n":"")+T("one")+": "+f(o)+"\\n"+T("margin")+": "+(Math.round(o/s*1000)/10)+"%\\n"+T("today")+": "+f(o*q-y)+"\\n\\nhttps://boprofit.com/pocket/"+cur+"?utm_source=whatsapp&utm_medium=share");}
+$("wa").href="https://wa.me/?text="+encodeURIComponent((n?n+"\\n":"")+T("one")+": "+f(o)+"\\n"+T("margin")+": "+(Math.round(o/s*1000)/10)+"%\\n"+T("today")+": "+f(o*q-y)+"\\n\\nhttps://boprofit.com/pocket/"+cur+"?utm_source=whatsapp&utm_medium=share");
+/* WhatsApp is rare in China, Japan, Korea and Thailand: there the button opens the share menu of the phone, or LINE */
+if(AS[cur]){var m=decodeURIComponent($("wa").href.split("text=")[1]).replace(/utm_source=whatsapp/,"utm_source=share-"+cur);$("wa").href=cur=="ja"||cur=="th"?"https://line.me/R/share?text="+encodeURIComponent(m):"#wa";$("wa").onclick=function(ev){if(navigator.share){ev.preventDefault();navigator.share({text:m})["catch"](function(){})}else if(cur=="zh"||cur=="ko"){ev.preventDefault();var t=d.createElement("textarea");t.value=m;d.body.appendChild(t);t.select();try{d.execCommand("copy");$("wa").innerHTML="\u2713 "+(cur=="zh"?"\u5df2\u590d\u5236":"\ubcf5\uc0ac\ub428")}catch(x){}d.body.removeChild(t)}}}else $("wa").onclick=null}
 function get(){try{return JSON.parse(localStorage.getItem("bp_days"))||[]}catch(x){return[]}}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function show(){var a=get(),h="",t=0,i;for(i=0;i<a.length;i++){t+=a[i].p;h+="<li>"+esc(a[i].d)+" "+esc(a[i].n||"")+"<b>"+f(a[i].p)+"</b></li>"}
@@ -47,7 +49,7 @@ RK=['one','margin','today','need','loss','disc','total']
 path=lambda l:'/pocket' if l=='en' else f'/pocket/{l}'
 ALT=''.join(f'<link rel="alternate" hreflang="{l}" href="{B}{path(l)}">' for l in T)+f'<link rel="alternate" hreflang="x-default" href="{B}/pocket">'
 def web(l):
-    t=T[l]; ld={"@context":"https://schema.org","@type":"WebApplication","name":"BoProfit Pocket","alternateName":t['title'],"url":B+path(l),"inLanguage":l,"applicationCategory":"BusinessApplication","operatingSystem":"Android, iOS, BlackBerry, KaiOS, Linux, Windows, macOS","description":t['lead'],"isAccessibleForFree":True,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"BoProfit","url":B+"/"}}
+    t=T[l]; ld={"@context":"https://schema.org","@type":"WebApplication","name":"BoProfit Pocket","alternateName":t['title'],"url":B+path(l),"inLanguage":l,"applicationCategory":"BusinessApplication","operatingSystem":"Android, HarmonyOS, iOS, BlackBerry, KaiOS, Linux, ChromeOS, FreeBSD, Haiku, Windows, macOS","description":t['lead'],"isAccessibleForFree":True,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"BoProfit","url":B+"/"}}
     js=JS.replace('GO(this.value)','location.href="/pocket"+(this.value=="en"?"":"/"+this.value)').replace('BOOT','')
     return f'''<!doctype html><html lang="{l}"{' dir="rtl"' if l in RTL else ''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(t['title'])} | BoProfit Pocket</title><meta name="description" content="{e(t['lead'])} {e(t['offline'])}"><link rel="canonical" href="{B}{path(l)}">{ALT}<meta name="theme-color" content="#006b3f"><link rel="manifest" href="/pocket/{l}.webmanifest"><link rel="icon" href="/pocket/icon-192.png"><link rel="apple-touch-icon" href="/pocket/icon-192.png"><meta property="og:title" content="{e(t['title'])}"><meta property="og:description" content="{e(t['lead'])}"><meta property="og:image" content="{B}/pocket/icon-512.png"><meta property="og:url" content="{B}{path(l)}"><script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script><style>{CSS}</style></head><body>{body(l,t)}<script>var cur="{l}",L={{"{l}":{json.dumps({k:t[k] for k in RK},ensure_ascii=False)}}};{js}</script></body></html>'''
 def single():
@@ -68,10 +70,10 @@ for l in T:
     json.dump({"name":T[l]['title'],"short_name":"Pocket","id":path(l),"start_url":path(l)+"?utm_source=pwa","scope":"/pocket","display":"standalone","lang":l,"dir":"rtl" if l in RTL else "ltr","background_color":"#ffffff","theme_color":"#006b3f","description":T[l]['lead'],"icons":[{"src":f"/pocket/icon-{n}.png","sizes":f"{n}x{n}","type":"image/png","purpose":"any maskable"} for n in(192,512)]},open(f'out/pocket/{l}.webmanifest','w'),ensure_ascii=False)
 open('out/pocket/boprofit-pocket.html','w',encoding='utf-8').write(single())
 for n in(56,112,192,512): icon(n)
-open('out/pocket-sw.js','w').write('''var C="pocket-1";
+open('out/pocket-sw.js','w').write('''var C="pocket-3";
 self.addEventListener("install",function(e){self.skipWaiting()});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf("pocket-")===0&&x!==C}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}).then(function(){return self.clients.matchAll()}).then(function(w){return caches.open(C).then(function(c){return Promise.all(w.map(function(x){return c.add(x.url.split("?")[0].split("#")[0]).catch(function(){})}))})}))});
-self.addEventListener("fetch",function(e){var u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin||u.pathname.indexOf("/pocket")!==0||/\\.(apk|deb|zip)$/.test(u.pathname))return;var key=u.origin+u.pathname;
+self.addEventListener("fetch",function(e){var u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin||u.pathname.indexOf("/pocket")!==0||/\\.(apk|deb|zip|pdf)$/.test(u.pathname))return;var key=u.origin+u.pathname;
 e.respondWith(fetch(e.request).then(function(r){if(r.ok){var x=r.clone();caches.open(C).then(function(c){c.put(key,x)})}return r}).catch(function(){return caches.match(key)}))});
 ''')
 if __name__=='__main__':
