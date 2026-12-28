@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=BoProfit Pocket
+Comment=Profit calculator for small shops, works offline
+Exec=boprofit-pocket --app
+Icon=boprofit-pocket
+Categories=Office;Finance;
+Terminal=false

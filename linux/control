@@ -1,0 +1,11 @@
+Package: boprofit-pocket
+Version: 1.0
+Section: utils
+Priority: optional
+Architecture: all
+Depends: xdg-utils
+Maintainer: BoProfit <support@boprofit.com>
+Homepage: https://boprofit.com/pocket
+Description: Profit calculator for small shops, works offline
+ Shows profit per item, margin, profit of the day and how many sales
+ cover the daily costs. 13 languages. No account, no tracking.
