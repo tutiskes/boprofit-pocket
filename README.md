@@ -6,7 +6,7 @@ It works offline, on old and cheap phones, in 13 languages: English, Kiswahili, 
 
 Open it now: **https://boprofit.com/pocket**
 
-![English, Arabic and Swahili screens](docs/screens.png)
+![English, Swahili and Arabic screens](docs/screens.png)
 
 ## What it shows
 
