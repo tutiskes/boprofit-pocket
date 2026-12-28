@@ -38,6 +38,10 @@ With a 10% discount you keep 135.00 on one.
 
 The order is: cost of one, other cost for one, selling price, sold today, daily costs.
 
+## Posters
+
+The folder `posters` has an A4 page with a worked example and a QR code in English, Swahili, French, Portuguese, Spanish and Hindi. Print it for a shop, a market or a classroom.
+
 ## What has been tested
 
 The web page and the one-file version were tested in Chromium at 240, 320 and 360 pixels, including Arabic, Hindi and Persian digits. The .deb and the script were tested on Ubuntu. The Android and KaiOS packages have not been tried on real phones yet. If you try one, please open an issue with the phone model.
