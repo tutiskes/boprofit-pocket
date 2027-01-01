@@ -43,7 +43,7 @@ The order is: cost of one, other cost for one, selling price, sold today, daily 
 
 ## Posters
 
-The folder `posters` has an A4 page with a worked example and a QR code in English, Swahili, French, Portuguese, Spanish and Hindi. Print it for a shop, a market or a classroom.
+The folder `posters` has an A4 page with a worked example and a QR code in English, Swahili, French, Portuguese, Spanish, Hindi, Arabic, Bangla and Indonesian. Print it for a shop, a market or a classroom.
 
 ## What has been tested
 
